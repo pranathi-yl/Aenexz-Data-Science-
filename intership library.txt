@@ -1,0 +1,68 @@
+#Import Libraries
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+#Load the Dataset
+df=pd.read_csv("/content/matches.csv")
+df.head()
+df.tail()
+
+#Basic Information
+df.info()
+df.describe()
+
+#Find Number of Matches Played
+df.shape[0]
+
+#Teams Played
+df['team1'].unique()
+
+#Most Successful Team(Moat Wins)
+df['winner'].value_counts()
+
+#Top Winning Teams in ipl
+df['winner'].value_counts().head(10).plot(kind='bar', figsize=(10,5))
+plt.title("Top Winning Teams in IPL")
+plt.xlabel("Teams")
+plt.ylabel("Wins")
+plt.show()
+
+#Most Player of the Match Awards
+df['player_of_match'].value_counts().head(10)
+
+#Toss Decision Analysis
+df['toss_decision'].value_counts()
+
+#Win by Runs/Wickets
+df['win_by_runs'].describe()
+df['win_by_wickets'].describe()
+
+#Most Hosted Matches
+df['venue'].value_counts().head(10)
+
+#Most Hosted Matches
+df['venue'].value_counts().head(10)
+
+
+#Matches played by each season
+df['season'].value_counts().sort_index()
+
+#Check the number of null values using the isna().sum() method
+df.isna().sum()
+
+#Player who won most tosses for team
+df.groupby(['toss_winner'])['toss_decision'].count().sort_values(ascending=False).head(10)
+
+#Hand-to-Hand between Two Teams
+def head_to_head(team1, team2):
+    h2h = df[((df['team1']==team1) & (df['team2']==team2)) |
+             ((df['team1']==team2) & (df['team2']==team1))]
+    return h2h['winner'].value_counts()
+
+head_to_head("Mumbai Indians", "Chennai Super Kings")
+
+#Umpires Who Officiated Most Matches
+umpires = pd.concat([df['umpire1'], df['umpire2']]).value_counts().head(10)
+umpires
